@@ -2,4 +2,4 @@ This wiki include information for developers and consumers of the CSharp.Mongo.M
 
 See the sidebar or view documentation for:
 * Users
-* Developers
+* [Developers](https://github.com/JordanDChappell/CSharp.Mongo.Migration/wiki/Developers)
