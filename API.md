@@ -495,6 +495,59 @@ public class MigrationDocument
 ```
 
 Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationDocument
+### Properties
+
+<a name='CSharp.Mongo.Migration.Models.MigrationDocument.AppliedUtc'></a>
+
+## MigrationDocument.AppliedUtc Property
+
+When the migration was applied to the database.
+
+```csharp
+public System.Nullable<System.DateTime> AppliedUtc { get; set; }
+```
+
+#### Property Value
+[System.Nullable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Nullable-1 'System.Nullable`1')[System.DateTime](https://docs.microsoft.com/en-us/dotnet/api/System.DateTime 'System.DateTime')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Nullable-1 'System.Nullable`1')
+
+<a name='CSharp.Mongo.Migration.Models.MigrationDocument.Id'></a>
+
+## MigrationDocument.Id Property
+
+MongoDB `ObjectId` GUID.
+
+```csharp
+public ObjectId Id { get; set; }
+```
+
+#### Property Value
+[MongoDB.Bson.ObjectId](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Bson.ObjectId 'MongoDB.Bson.ObjectId')
+
+<a name='CSharp.Mongo.Migration.Models.MigrationDocument.Name'></a>
+
+## MigrationDocument.Name Property
+
+Human readable migration name.
+
+```csharp
+public string? Name { get; set; }
+```
+
+#### Property Value
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+<a name='CSharp.Mongo.Migration.Models.MigrationDocument.Version'></a>
+
+## MigrationDocument.Version Property
+
+Unique migration version string, this could be a simple SemVer number, or a date stamp, or an issue number.
+
+```csharp
+public string? Version { get; set; }
+```
+
+#### Property Value
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
 
 <a name='CSharp.Mongo.Migration.Models.MigrationResult'></a>
 
