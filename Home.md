@@ -1,5 +1,5 @@
 This wiki include information for developers and consumers of the CSharp.Mongo.Migration library.
 
 See the sidebar or view documentation for:
-* [Users](https://github.com/JordanDChappell/CSharp.Mongo.Migration/wiki/API)
+* [API](https://github.com/JordanDChappell/CSharp.Mongo.Migration/wiki/API)
 * [Developers](https://github.com/JordanDChappell/CSharp.Mongo.Migration/wiki/Developers)
