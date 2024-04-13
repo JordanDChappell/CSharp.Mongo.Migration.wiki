@@ -1,12 +1,523 @@
-#### [CSharp.Mongo.Migration](API)
+#### [CSharp.Mongo.Migration](API.md 'API')
 
 ## CSharp.Mongo.Migration Assembly
+### Namespaces
 
-| Namespaces | |
-| :--- | :--- |
-| [CSharp.Mongo.Migration.Core](CSharp.Mongo.Migration.Core.md 'CSharp.Mongo.Migration.Core') | |
-| [CSharp.Mongo.Migration.Core.Locators](CSharp.Mongo.Migration.Core.Locators.md 'CSharp.Mongo.Migration.Core.Locators') | |
-| [CSharp.Mongo.Migration.Helpers](CSharp.Mongo.Migration.Helpers.md 'CSharp.Mongo.Migration.Helpers') | |
-| [CSharp.Mongo.Migration.Infrastructure](CSharp.Mongo.Migration.Infrastructure.md 'CSharp.Mongo.Migration.Infrastructure') | |
-| [CSharp.Mongo.Migration.Interfaces](CSharp.Mongo.Migration.Interfaces.md 'CSharp.Mongo.Migration.Interfaces') | |
-| [CSharp.Mongo.Migration.Models](CSharp.Mongo.Migration.Models.md 'CSharp.Mongo.Migration.Models') | |
+<a name='CSharp.Mongo.Migration.Core'></a>
+
+## CSharp.Mongo.Migration.Core Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.Core.MigrationRunner'></a>
+
+## MigrationRunner Class
+
+The core migration runner class, this is the public interface that is used to run and revert migrations.
+
+```csharp
+public class MigrationRunner :
+CSharp.Mongo.Migration.Interfaces.IMigrationRunner
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationRunner
+
+Implements [IMigrationRunner](API.md#CSharp.Mongo.Migration.Interfaces.IMigrationRunner 'CSharp.Mongo.Migration.Interfaces.IMigrationRunner')
+
+<a name='CSharp.Mongo.Migration.Core.Locators'></a>
+
+## CSharp.Mongo.Migration.Core.Locators Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.Core.Locators.AssemblyMigrationLocator'></a>
+
+## AssemblyMigrationLocator Class
+
+Locate all concrete classes that implement the `IMigration` interface in an assembly.
+
+```csharp
+public class AssemblyMigrationLocator :
+CSharp.Mongo.Migration.Interfaces.IMigrationLocator
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; AssemblyMigrationLocator
+
+Implements [IMigrationLocator](API.md#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp.Mongo.Migration.Interfaces.IMigrationLocator')
+
+<a name='CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator'></a>
+
+## ProvidedMigrationLocator Class
+
+Direct provided migration locator, accepts a collection of `IMigration` instances.
+
+```csharp
+public class ProvidedMigrationLocator :
+CSharp.Mongo.Migration.Interfaces.IMigrationLocator
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; ProvidedMigrationLocator
+
+Implements [IMigrationLocator](API.md#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp.Mongo.Migration.Interfaces.IMigrationLocator')
+
+<a name='CSharp.Mongo.Migration.Helpers'></a>
+
+## CSharp.Mongo.Migration.Helpers Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper'></a>
+
+## MigrationLocatorHelper Class
+
+Common helper methods used by `IMigrationLocator` instances.
+
+```csharp
+public static class MigrationLocatorHelper
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationLocatorHelper
+### Methods
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IMigration_)'></a>
+
+## MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection<MigrationDocument>, IEnumerable<IMigration>) Method
+
+Filter a collection of migrations to remove any that have already been recorded.
+
+```csharp
+public static System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IMigration> FilterCompletedMigrations(IMongoCollection<CSharp.Mongo.Migration.Models.MigrationDocument> collection, System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IMigration> migrations);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IMigration_).collection'></a>
+
+`collection` [MongoDB.Driver.IMongoCollection](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Driver.IMongoCollection 'MongoDB.Driver.IMongoCollection')
+
+`MigrationDocument` database collection.
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IMigration_).migrations'></a>
+
+`migrations` [System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IMigration](API.md#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp.Mongo.Migration.Interfaces.IMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+Collection of `IMigration` instances.
+
+#### Returns
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IMigration](API.md#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp.Mongo.Migration.Interfaces.IMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')  
+Filtered collection of `IMigration` instances.
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper'></a>
+
+## MigrationRunnerHelper Class
+
+Common helper methods used by the `MigrationRunner` class.
+
+```csharp
+public static class MigrationRunnerHelper
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationRunnerHelper
+### Methods
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.AnyMigrationsLeftToRun(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_)'></a>
+
+## MigrationRunnerHelper.AnyMigrationsLeftToRun(IEnumerable<IOrderedMigration>, IEnumerable<MigrationDocument>) Method
+
+Determine if there are any migrations in the collection that have not been recorded.
+
+```csharp
+public static bool AnyMigrationsLeftToRun(System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IOrderedMigration> migrations, System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Models.MigrationDocument> completedMigrations);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.AnyMigrationsLeftToRun(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_).migrations'></a>
+
+`migrations` [System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IOrderedMigration](API.md#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp.Mongo.Migration.Interfaces.IOrderedMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+Collection of `IOrderedMigration` instances.
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.AnyMigrationsLeftToRun(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_).completedMigrations'></a>
+
+`completedMigrations` [System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[MigrationDocument](API.md#CSharp.Mongo.Migration.Models.MigrationDocument 'CSharp.Mongo.Migration.Models.MigrationDocument')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+Collection of recorded `MigrationDocument` instances.
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if there are any migrations in the collection that have not been recorded, else false.
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.FindMigrationsWhereDependenciesAreMet(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_)'></a>
+
+## MigrationRunnerHelper.FindMigrationsWhereDependenciesAreMet(IEnumerable<IOrderedMigration>, IEnumerable<MigrationDocument>) Method
+
+Find all migrations that can be run, where their dependencies have been recorded.
+
+```csharp
+public static System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IOrderedMigration> FindMigrationsWhereDependenciesAreMet(System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IOrderedMigration> migrations, System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Models.MigrationDocument> completedMigrations);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.FindMigrationsWhereDependenciesAreMet(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_).migrations'></a>
+
+`migrations` [System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IOrderedMigration](API.md#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp.Mongo.Migration.Interfaces.IOrderedMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+Collection of `IOrderedMigration` instances.
+
+<a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.FindMigrationsWhereDependenciesAreMet(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_).completedMigrations'></a>
+
+`completedMigrations` [System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[MigrationDocument](API.md#CSharp.Mongo.Migration.Models.MigrationDocument 'CSharp.Mongo.Migration.Models.MigrationDocument')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+Collection of recorded `MigrationDocument` instances.
+
+#### Returns
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IOrderedMigration](API.md#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp.Mongo.Migration.Interfaces.IOrderedMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')  
+A collection of `IMigration` instances that can be run based on dependencies.
+
+<a name='CSharp.Mongo.Migration.Infrastructure'></a>
+
+## CSharp.Mongo.Migration.Infrastructure Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.Infrastructure.DatabaseConnectionFactory'></a>
+
+## DatabaseConnectionFactory Class
+
+Manage connections to MongoDB.
+
+```csharp
+public static class DatabaseConnectionFactory
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; DatabaseConnectionFactory
+### Methods
+
+<a name='CSharp.Mongo.Migration.Infrastructure.DatabaseConnectionFactory.GetDatabase(string)'></a>
+
+## DatabaseConnectionFactory.GetDatabase(string) Method
+
+Retrieve an instance of the MongoDB driver `IMongoDatabase` class with the provided connection.
+
+```csharp
+public static IMongoDatabase GetDatabase(string connectionString);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Infrastructure.DatabaseConnectionFactory.GetDatabase(string).connectionString'></a>
+
+`connectionString` [System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+MongoDB connection uri string.
+
+#### Returns
+[MongoDB.Driver.IMongoDatabase](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Driver.IMongoDatabase 'MongoDB.Driver.IMongoDatabase')  
+New or, if already connected, existing database instance with provided uri.
+
+<a name='CSharp.Mongo.Migration.Interfaces'></a>
+
+## CSharp.Mongo.Migration.Interfaces Namespace
+### Interfaces
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration'></a>
+
+## IMigration Interface
+
+Migration script contract, provides the structure that the `MigrationRunner` requires to run and manage migrations.
+
+```csharp
+public interface IMigration
+```
+
+Derived  
+&#8627; [IOrderedMigration](API.md#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp.Mongo.Migration.Interfaces.IOrderedMigration')
+### Properties
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.Name'></a>
+
+## IMigration.Name Property
+
+Human readable migration name / description.
+
+```csharp
+string Name { get; }
+```
+
+#### Property Value
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.Skip'></a>
+
+## IMigration.Skip Property
+
+Flags that this migration can be skipped, implement this member with conditional logic for more powerful  
+migration selection.
+
+```csharp
+bool Skip { get; }
+```
+
+#### Property Value
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.Version'></a>
+
+## IMigration.Version Property
+
+Unique version.
+
+```csharp
+string Version { get; }
+```
+
+#### Property Value
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+### Methods
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.DownAsync(IMongoDatabase)'></a>
+
+## IMigration.DownAsync(IMongoDatabase) Method
+
+Function run when a migration is reverted.
+
+```csharp
+System.Threading.Tasks.Task DownAsync(IMongoDatabase database);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.DownAsync(IMongoDatabase).database'></a>
+
+`database` [MongoDB.Driver.IMongoDatabase](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Driver.IMongoDatabase 'MongoDB.Driver.IMongoDatabase')
+
+MongoDB driver `IMongoDatabase` instance.
+
+#### Returns
+[System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task 'System.Threading.Tasks.Task')  
+Task representing asynchronous database operations.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.ToDocument()'></a>
+
+## IMigration.ToDocument() Method
+
+Interface method to simplify mapping an `MigrationDocument` instance.
+
+```csharp
+internal CSharp.Mongo.Migration.Models.MigrationDocument ToDocument();
+```
+
+#### Returns
+[MigrationDocument](API.md#CSharp.Mongo.Migration.Models.MigrationDocument 'CSharp.Mongo.Migration.Models.MigrationDocument')
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.UpAsync(IMongoDatabase)'></a>
+
+## IMigration.UpAsync(IMongoDatabase) Method
+
+Function run when a migration is applied.
+
+```csharp
+System.Threading.Tasks.Task UpAsync(IMongoDatabase database);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigration.UpAsync(IMongoDatabase).database'></a>
+
+`database` [MongoDB.Driver.IMongoDatabase](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Driver.IMongoDatabase 'MongoDB.Driver.IMongoDatabase')
+
+MongoDB driver `IMongoDatabase` instance.
+
+#### Returns
+[System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task 'System.Threading.Tasks.Task')  
+Task representing asynchronous database operations.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator'></a>
+
+## IMigrationLocator Interface
+
+Migration locator contract, provides methods to retrieve migrations from different contexts.
+
+```csharp
+public interface IMigrationLocator
+```
+
+Derived  
+&#8627; [AssemblyMigrationLocator](API.md#CSharp.Mongo.Migration.Core.Locators.AssemblyMigrationLocator 'CSharp.Mongo.Migration.Core.Locators.AssemblyMigrationLocator')  
+&#8627; [ProvidedMigrationLocator](API.md#CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator 'CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator')
+### Methods
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAvailableMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_)'></a>
+
+## IMigrationLocator.GetAvailableMigrations(IMongoCollection<MigrationDocument>) Method
+
+Retrieve a collection of `IMigration` instances that have not been run.
+
+```csharp
+System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IMigration> GetAvailableMigrations(IMongoCollection<CSharp.Mongo.Migration.Models.MigrationDocument> collection);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAvailableMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_).collection'></a>
+
+`collection` [MongoDB.Driver.IMongoCollection](https://docs.microsoft.com/en-us/dotnet/api/MongoDB.Driver.IMongoCollection 'MongoDB.Driver.IMongoCollection')
+
+Collection of `MigrationDocument` database entries or migrations that have been   
+            applied.
+
+#### Returns
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IMigration](API.md#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp.Mongo.Migration.Interfaces.IMigration')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')  
+Collection of `IMigration` instances to run.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetMigration(string)'></a>
+
+## IMigrationLocator.GetMigration(string) Method
+
+Retrieve a single `IMigration` instance by unique version identifier.
+
+```csharp
+CSharp.Mongo.Migration.Interfaces.IMigration? GetMigration(string version);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetMigration(string).version'></a>
+
+`version` [System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+Unique version identifier, corresponds to the `IMigration.Version` property.
+
+#### Returns
+[IMigration](API.md#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp.Mongo.Migration.Interfaces.IMigration')  
+`IMigration` instance if found, else null.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner'></a>
+
+## IMigrationRunner Interface
+
+Migration runner contract, provides methods that are used to run and revert migrations.
+
+```csharp
+public interface IMigrationRunner
+```
+
+Derived  
+&#8627; [MigrationRunner](API.md#CSharp.Mongo.Migration.Core.MigrationRunner 'CSharp.Mongo.Migration.Core.MigrationRunner')
+### Methods
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RegisterLocator(CSharp.Mongo.Migration.Interfaces.IMigrationLocator)'></a>
+
+## IMigrationRunner.RegisterLocator(IMigrationLocator) Method
+
+Register an `IMigrationLocator` instance with the current runner instance.
+
+```csharp
+CSharp.Mongo.Migration.Interfaces.IMigrationRunner RegisterLocator(CSharp.Mongo.Migration.Interfaces.IMigrationLocator locator);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RegisterLocator(CSharp.Mongo.Migration.Interfaces.IMigrationLocator).locator'></a>
+
+`locator` [IMigrationLocator](API.md#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp.Mongo.Migration.Interfaces.IMigrationLocator')
+
+`IMigrationLocator` instance.
+
+#### Returns
+[IMigrationRunner](API.md#CSharp.Mongo.Migration.Interfaces.IMigrationRunner 'CSharp.Mongo.Migration.Interfaces.IMigrationRunner')  
+The current `IMigrationRunner` instance, `this`.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RevertAsync(string)'></a>
+
+## IMigrationRunner.RevertAsync(string) Method
+
+Revert a specific migration.
+
+```csharp
+System.Threading.Tasks.Task<CSharp.Mongo.Migration.Models.MigrationResult> RevertAsync(string version);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RevertAsync(string).version'></a>
+
+`version` [System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+Unique migration version identifier.
+
+#### Returns
+[System.Threading.Tasks.Task&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task-1 'System.Threading.Tasks.Task`1')[MigrationResult](API.md#CSharp.Mongo.Migration.Models.MigrationResult 'CSharp.Mongo.Migration.Models.MigrationResult')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task-1 'System.Threading.Tasks.Task`1')  
+Task representing a `MigrationResult` that includes the migration that was reverted.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RunAsync()'></a>
+
+## IMigrationRunner.RunAsync() Method
+
+Run all available migrations.
+
+```csharp
+System.Threading.Tasks.Task<CSharp.Mongo.Migration.Models.MigrationResult> RunAsync();
+```
+
+#### Returns
+[System.Threading.Tasks.Task&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task-1 'System.Threading.Tasks.Task`1')[MigrationResult](API.md#CSharp.Mongo.Migration.Models.MigrationResult 'CSharp.Mongo.Migration.Models.MigrationResult')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.Task-1 'System.Threading.Tasks.Task`1')  
+Task representing a `MigrationResult` that includes which migrations were run.
+
+<a name='CSharp.Mongo.Migration.Interfaces.IOrderedMigration'></a>
+
+## IOrderedMigration Interface
+
+Ordered migration script contract, uses `IMigration` as it's base.
+
+```csharp
+public interface IOrderedMigration :
+CSharp.Mongo.Migration.Interfaces.IMigration
+```
+
+Implements [IMigration](API.md#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp.Mongo.Migration.Interfaces.IMigration')
+### Properties
+
+<a name='CSharp.Mongo.Migration.Interfaces.IOrderedMigration.DependsOn'></a>
+
+## IOrderedMigration.DependsOn Property
+
+A collection of migration versions that the current migration script depends on.
+
+```csharp
+System.Collections.Generic.IEnumerable<string> DependsOn { get; }
+```
+
+#### Property Value
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+<a name='CSharp.Mongo.Migration.Models'></a>
+
+## CSharp.Mongo.Migration.Models Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.Models.MigrationDocument'></a>
+
+## MigrationDocument Class
+
+Database document used to keep track of which migrations have run.
+
+```csharp
+public class MigrationDocument
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationDocument
+
+<a name='CSharp.Mongo.Migration.Models.MigrationResult'></a>
+
+## MigrationResult Class
+
+Provides insights into what was completed when a migration is applied or reverted.
+
+```csharp
+public class MigrationResult
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; MigrationResult
+### Properties
+
+<a name='CSharp.Mongo.Migration.Models.MigrationResult.Steps'></a>
+
+## MigrationResult.Steps Property
+
+A collection of the migrations that were applied or reverted during operations.
+
+```csharp
+public System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Models.MigrationDocument> Steps { get; set; }
+```
+
+#### Property Value
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[MigrationDocument](API.md#CSharp.Mongo.Migration.Models.MigrationDocument 'CSharp.Mongo.Migration.Models.MigrationDocument')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
