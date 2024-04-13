@@ -1,4 +1,4 @@
-#### [CSharp.Mongo.Migration](index.md 'index')
+#### [CSharp.Mongo.Migration](API.md)
 
 ## CSharp.Mongo.Migration Assembly
 
