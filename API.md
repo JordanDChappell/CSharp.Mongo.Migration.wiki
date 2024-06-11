@@ -482,6 +482,27 @@ CSharp.Mongo.Migration.Interfaces.IMigrationRunner RegisterLocator(CSharp.Mongo.
 [IMigrationRunner](API#CSharp.Mongo.Migration.Interfaces.IMigrationRunner 'CSharp.Mongo.Migration.Interfaces.IMigrationRunner')  
 The current `IMigrationRunner` instance, `this`.
 
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RegisterLogger(Microsoft.Extensions.Logging.ILogger)'></a>
+
+## IMigrationRunner.RegisterLogger(ILogger) Method
+
+Register an optional `ILogger` instance with the current runner instance.
+
+```csharp
+CSharp.Mongo.Migration.Interfaces.IMigrationRunner RegisterLogger(Microsoft.Extensions.Logging.ILogger logger);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RegisterLogger(Microsoft.Extensions.Logging.ILogger).logger'></a>
+
+`logger` [Microsoft.Extensions.Logging.ILogger](https://docs.microsoft.com/en-us/dotnet/api/Microsoft.Extensions.Logging.ILogger 'Microsoft.Extensions.Logging.ILogger')
+
+`ILogger` instance.
+
+#### Returns
+[IMigrationRunner](API#CSharp.Mongo.Migration.Interfaces.IMigrationRunner 'CSharp.Mongo.Migration.Interfaces.IMigrationRunner')  
+The current `IMigrationRunner` instance, `this`.
+
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RevertAsync(string)'></a>
 
 ## IMigrationRunner.RevertAsync(string) Method
