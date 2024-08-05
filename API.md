@@ -58,6 +58,137 @@ Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.O
 
 Implements [IMigrationLocator](API#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp.Mongo.Migration.Interfaces.IMigrationLocator')
 
+<a name='CSharp.Mongo.Migration.DataStructure'></a>
+
+## CSharp.Mongo.Migration.DataStructure Namespace
+### Classes
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph'></a>
+
+## DirectedMigrationGraph Class
+
+A directed graph used to contain and act upon ordered migrations.
+
+```csharp
+public class DirectedMigrationGraph
+```
+
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; DirectedMigrationGraph
+### Fields
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph._allMigrations'></a>
+
+## DirectedMigrationGraph._allMigrations Field
+
+A reference to all migrations, not just those that exist in the dependency graph.
+
+```csharp
+private readonly IEnumerable<IMigrationBase> _allMigrations;
+```
+
+#### Field Value
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IMigrationBase](API#CSharp.Mongo.Migration.Interfaces.IMigrationBase 'CSharp.Mongo.Migration.Interfaces.IMigrationBase')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph._nodes'></a>
+
+## DirectedMigrationGraph._nodes Field
+
+Migrations with their dependencies as graph nodes.
+
+```csharp
+private readonly Dictionary<string,List<string>> _nodes;
+```
+
+#### Field Value
+[System.Collections.Generic.Dictionary&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.Dictionary-2 'System.Collections.Generic.Dictionary`2')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[,](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.Dictionary-2 'System.Collections.Generic.Dictionary`2')[System.Collections.Generic.List&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.Dictionary-2 'System.Collections.Generic.Dictionary`2')
+### Methods
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.BuildGraph()'></a>
+
+## DirectedMigrationGraph.BuildGraph() Method
+
+Build the `_nodes` dictionary from the collection of migrations.
+
+```csharp
+private void BuildGraph();
+```
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.GetOrderedMigrations()'></a>
+
+## DirectedMigrationGraph.GetOrderedMigrations() Method
+
+Determine an order of nodes in the graph and return an ordered collection of migrations.
+
+```csharp
+public System.Collections.Generic.List<CSharp.Mongo.Migration.Interfaces.IMigrationBase> GetOrderedMigrations();
+```
+
+#### Returns
+[System.Collections.Generic.List&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[IMigrationBase](API#CSharp.Mongo.Migration.Interfaces.IMigrationBase 'CSharp.Mongo.Migration.Interfaces.IMigrationBase')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')  
+An ordered collection of migrations.
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.IsCyclic()'></a>
+
+## DirectedMigrationGraph.IsCyclic() Method
+
+Determine if any cycles exist within the graph.
+
+```csharp
+public bool IsCyclic();
+```
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if the graph contains a cycle, else false.
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.IsCyclicRecursiveHelper(string,System.Collections.Generic.List_string_,System.Collections.Generic.List_string_)'></a>
+
+## DirectedMigrationGraph.IsCyclicRecursiveHelper(string, List<string>, List<string>) Method
+
+A recursive helper function used to find cycles for a particular node in the graph.
+
+```csharp
+private bool IsCyclicRecursiveHelper(string node, System.Collections.Generic.List<string> visitedNodes, System.Collections.Generic.List<string> recursionStack);
+```
+#### Parameters
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.IsCyclicRecursiveHelper(string,System.Collections.Generic.List_string_,System.Collections.Generic.List_string_).node'></a>
+
+`node` [System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
+Node / migration version.
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.IsCyclicRecursiveHelper(string,System.Collections.Generic.List_string_,System.Collections.Generic.List_string_).visitedNodes'></a>
+
+`visitedNodes` [System.Collections.Generic.List&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')
+
+A collection of nodes that have already been visited.
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.IsCyclicRecursiveHelper(string,System.Collections.Generic.List_string_,System.Collections.Generic.List_string_).recursionStack'></a>
+
+`recursionStack` [System.Collections.Generic.List&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')
+
+A collection of nodes that are candidates for a cycle.
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if a cycle is found containing the provided node, else false.
+
+<a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph.TopologicalSortMigrations()'></a>
+
+## DirectedMigrationGraph.TopologicalSortMigrations() Method
+
+Apply a topological sort to the graph, and return migrations that have / are dependencies in the sorted order.  
+Note: see https://en.wikipedia.org/wiki/Topological_sorting for more info.`
+
+```csharp
+private System.Collections.Generic.List<CSharp.Mongo.Migration.Interfaces.IMigrationBase> TopologicalSortMigrations();
+```
+
+#### Returns
+[System.Collections.Generic.List&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')[IMigrationBase](API#CSharp.Mongo.Migration.Interfaces.IMigrationBase 'CSharp.Mongo.Migration.Interfaces.IMigrationBase')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1 'System.Collections.Generic.List`1')  
+Migrations, in a reasonable order according to dependencies.
+
 <a name='CSharp.Mongo.Migration.Helpers'></a>
 
 ## CSharp.Mongo.Migration.Helpers Namespace
