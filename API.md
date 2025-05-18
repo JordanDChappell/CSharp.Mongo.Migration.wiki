@@ -535,6 +535,20 @@ Derived
 &#8627; [ProvidedMigrationLocator](API#CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator 'CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator')
 ### Methods
 
+<a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAllMigrations()'></a>
+
+## IMigrationLocator.GetAllMigrations() Method
+
+Retrieve a collection of all `IMigrationBase` instances that can be located.
+
+```csharp
+System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IMigrationBase> GetAllMigrations();
+```
+
+#### Returns
+[System.Collections.Generic.IEnumerable&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')[IMigrationBase](API#CSharp.Mongo.Migration.Interfaces.IMigrationBase 'CSharp.Mongo.Migration.Interfaces.IMigrationBase')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IEnumerable-1 'System.Collections.Generic.IEnumerable`1')  
+Collection of `IMigrationBase` instances/
+
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAvailableMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_)'></a>
 
 ## IMigrationLocator.GetAvailableMigrations(IMongoCollection<MigrationDocument>) Method
