@@ -217,7 +217,7 @@ public static System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Inte
 
 <a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IMigrationBase_).collection'></a>
 
-`collection` [MongoDB\.Driver\.IMongoCollection&lt;TDocument&gt;](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoCollection-1.html 'MongoDB\.Driver\.IMongoCollection')
+`collection` [MongoDB\.Driver\.IMongoCollection&lt;TDocument&gt;](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoCollection-1.html 'MongoDB\.Driver\.IMongoCollection')
 
 \`MigrationDocument\` database collection\.
 
@@ -334,7 +334,7 @@ public static IMongoDatabase GetDatabase(string connectionString);
 MongoDB connection uri string\.
 
 #### Returns
-[MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')  
+[MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')  
 New or, if already connected, existing database instance with provided uri\.
 
 <a name='CSharp.Mongo.Migration.Interfaces'></a>
@@ -369,7 +369,7 @@ System.Threading.Tasks.Task DownAsync(IMongoDatabase database);
 
 <a name='CSharp.Mongo.Migration.Interfaces.IAsyncMigration.DownAsync(IMongoDatabase).database'></a>
 
-`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
+`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
 
 MongoDB driver \`IMongoDatabase\` instance\.
 
@@ -390,7 +390,7 @@ System.Threading.Tasks.Task UpAsync(IMongoDatabase database);
 
 <a name='CSharp.Mongo.Migration.Interfaces.IAsyncMigration.UpAsync(IMongoDatabase).database'></a>
 
-`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
+`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
 
 MongoDB driver \`IMongoDatabase\` instance\.
 
@@ -424,7 +424,7 @@ void Down(IMongoDatabase database);
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigration.Down(IMongoDatabase).database'></a>
 
-`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
+`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
 
 MongoDB driver \`IMongoDatabase\` instance\.
 
@@ -441,7 +441,7 @@ void Up(IMongoDatabase database);
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigration.Up(IMongoDatabase).database'></a>
 
-`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
+`database` [MongoDB\.Driver\.IMongoDatabase](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoDatabase.html 'MongoDB\.Driver\.IMongoDatabase')
 
 MongoDB driver \`IMongoDatabase\` instance\.
 
@@ -557,7 +557,7 @@ System.Collections.Generic.IEnumerable<CSharp.Mongo.Migration.Interfaces.IMigrat
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAvailableMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_).collection'></a>
 
-`collection` [MongoDB\.Driver\.IMongoCollection&lt;TDocument&gt;](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Driver/MongoDB.Driver.IMongoCollection-1.html 'MongoDB\.Driver\.IMongoCollection')
+`collection` [MongoDB\.Driver\.IMongoCollection&lt;TDocument&gt;](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Driver/MongoDB.Driver.htmlMongoDB.Driver.IMongoCollection-1.html 'MongoDB\.Driver\.IMongoCollection')
 
 Collection of \`MigrationDocument\` database entries or migrations that have been 
             applied\.
@@ -746,7 +746,7 @@ public ObjectId Id { get; set; }
 ```
 
 #### Property Value
-[MongoDB\.Bson\.ObjectId](https://mongodb.github.io/mongo-csharp-driver/2.25.0/api/MongoDB.Bson/MongoDB.Bson.ObjectId.-ctor.html 'MongoDB\.Bson\.ObjectId')
+[MongoDB\.Bson\.ObjectId](https://mongodb.github.io/mongo-csharp-driver/3.5.0/api/MongoDB.Bson/MongoDB.Bson.htmlMongoDB.Bson.ObjectId.-ctor.html 'MongoDB\.Bson\.ObjectId')
 
 <a name='CSharp.Mongo.Migration.Models.MigrationDocument.Name'></a>
 
