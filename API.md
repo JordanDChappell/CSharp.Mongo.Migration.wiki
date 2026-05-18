@@ -18,7 +18,7 @@ The core migration runner class, this is the public interface that is used to ru
 public class MigrationRunner : CSharp.Mongo.Migration.Interfaces.IMigrationRunner
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; MigrationRunner
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MigrationRunner
 
 Implements [IMigrationRunner](API#CSharp.Mongo.Migration.Interfaces.IMigrationRunner 'CSharp\.Mongo\.Migration\.Interfaces\.IMigrationRunner')
 
@@ -37,7 +37,7 @@ Locate all concrete classes that implement the \`IMigrationBase\` interface in a
 public class AssemblyMigrationLocator : CSharp.Mongo.Migration.Interfaces.IMigrationLocator
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; AssemblyMigrationLocator
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → AssemblyMigrationLocator
 
 Implements [IMigrationLocator](API#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp\.Mongo\.Migration\.Interfaces\.IMigrationLocator')
 
@@ -51,7 +51,7 @@ Direct provided migration locator, accepts a collection of \`IMigrationBase\` in
 public class ProvidedMigrationLocator : CSharp.Mongo.Migration.Interfaces.IMigrationLocator
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; ProvidedMigrationLocator
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ProvidedMigrationLocator
 
 Implements [IMigrationLocator](API#CSharp.Mongo.Migration.Interfaces.IMigrationLocator 'CSharp\.Mongo\.Migration\.Interfaces\.IMigrationLocator')
 
@@ -70,7 +70,7 @@ A directed graph used to contain and act upon ordered migrations\.
 public class DirectedMigrationGraph
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; DirectedMigrationGraph
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → DirectedMigrationGraph
 ### Fields
 
 <a name='CSharp.Mongo.Migration.DataStructure.DirectedMigrationGraph._allMigrations'></a>
@@ -201,7 +201,7 @@ Common helper methods used by \`IMigrationLocator\` instances\.
 public static class MigrationLocatorHelper
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; MigrationLocatorHelper
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MigrationLocatorHelper
 ### Methods
 
 <a name='CSharp.Mongo.Migration.Helpers.MigrationLocatorHelper.FilterCompletedMigrations(IMongoCollection_CSharp.Mongo.Migration.Models.MigrationDocument_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IMigrationBase_)'></a>
@@ -241,7 +241,7 @@ Common helper methods used by the \`MigrationRunner\` class\.
 public static class MigrationRunnerHelper
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; MigrationRunnerHelper
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MigrationRunnerHelper
 ### Methods
 
 <a name='CSharp.Mongo.Migration.Helpers.MigrationRunnerHelper.AnyMigrationsLeftToRun(System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Interfaces.IOrderedMigration_,System.Collections.Generic.IEnumerable_CSharp.Mongo.Migration.Models.MigrationDocument_)'></a>
@@ -313,7 +313,7 @@ Manage connections to MongoDB\.
 public static class DatabaseConnectionFactory
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; DatabaseConnectionFactory
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → DatabaseConnectionFactory
 ### Methods
 
 <a name='CSharp.Mongo.Migration.Infrastructure.DatabaseConnectionFactory.GetDatabase(string)'></a>
@@ -456,9 +456,9 @@ public interface IMigrationBase
 ```
 
 Derived  
-&#8627; [IAsyncMigration](API#CSharp.Mongo.Migration.Interfaces.IAsyncMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IAsyncMigration')  
-&#8627; [IMigration](API#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IMigration')  
-&#8627; [IOrderedMigration](API#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IOrderedMigration')
+↳ [IAsyncMigration](API#CSharp.Mongo.Migration.Interfaces.IAsyncMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IAsyncMigration')  
+↳ [IMigration](API#CSharp.Mongo.Migration.Interfaces.IMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IMigration')  
+↳ [IOrderedMigration](API#CSharp.Mongo.Migration.Interfaces.IOrderedMigration 'CSharp\.Mongo\.Migration\.Interfaces\.IOrderedMigration')
 ### Properties
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationBase.Name'></a>
@@ -526,8 +526,8 @@ public interface IMigrationLocator
 ```
 
 Derived  
-&#8627; [AssemblyMigrationLocator](API#CSharp.Mongo.Migration.Core.Locators.AssemblyMigrationLocator 'CSharp\.Mongo\.Migration\.Core\.Locators\.AssemblyMigrationLocator')  
-&#8627; [ProvidedMigrationLocator](API#CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator 'CSharp\.Mongo\.Migration\.Core\.Locators\.ProvidedMigrationLocator')
+↳ [AssemblyMigrationLocator](API#CSharp.Mongo.Migration.Core.Locators.AssemblyMigrationLocator 'CSharp\.Mongo\.Migration\.Core\.Locators\.AssemblyMigrationLocator')  
+↳ [ProvidedMigrationLocator](API#CSharp.Mongo.Migration.Core.Locators.ProvidedMigrationLocator 'CSharp\.Mongo\.Migration\.Core\.Locators\.ProvidedMigrationLocator')
 ### Methods
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationLocator.GetAllMigrations()'></a>
@@ -598,7 +598,7 @@ public interface IMigrationRunner
 ```
 
 Derived  
-&#8627; [MigrationRunner](API#CSharp.Mongo.Migration.Core.MigrationRunner 'CSharp\.Mongo\.Migration\.Core\.MigrationRunner')
+↳ [MigrationRunner](API#CSharp.Mongo.Migration.Core.MigrationRunner 'CSharp\.Mongo\.Migration\.Core\.MigrationRunner')
 ### Methods
 
 <a name='CSharp.Mongo.Migration.Interfaces.IMigrationRunner.RegisterLocator(CSharp.Mongo.Migration.Interfaces.IMigrationLocator)'></a>
@@ -719,7 +719,7 @@ Database document used to keep track of which migrations have run\.
 public class MigrationDocument
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; MigrationDocument
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MigrationDocument
 ### Properties
 
 <a name='CSharp.Mongo.Migration.Models.MigrationDocument.AppliedUtc'></a>
@@ -784,7 +784,7 @@ Provides insights into what was completed when a migration is applied or reverte
 public class MigrationResult
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') &#129106; MigrationResult
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MigrationResult
 ### Properties
 
 <a name='CSharp.Mongo.Migration.Models.MigrationResult.Steps'></a>
